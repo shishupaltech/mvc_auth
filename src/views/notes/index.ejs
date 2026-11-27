@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notes</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 30px auto; }
+    .note { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 6px; }
+    input, textarea { display: block; width: 100%; margin-bottom: 8px; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1>📝 My Notes</h1>
+
+  <form action="/notes" method="POST">
+    <input name="title" placeholder="Title" required>
+    <textarea name="description" placeholder="Description" required></textarea>
+    <button>Add Note</button>
+  </form>
+
+  <% if (notes.length === 0) { %>
+    <p>No notes yet.</p>
+  <% } %>
+
+  <% notes.forEach(n => { %>
+    <div class="notes">
+      <h3><%= n.title %></h3>
+      <p><%= n.description %></p>
+      <a href="/notes/<%= n._id %>/edit">Edit</a>
+      <form action="/notes/<%= n._id %>/delete" method="POST" style="display:inline">
+        <button>Delete</button>
+      </form>
+    </div>
+  <% }) %>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Edit Note</h1>
+  <form action="/notes/<%= note._id %>/update" method="POST">
+    <input name="title" value="<%= note.title %>" required>
+    <textarea name="description" required><%= note.description %></textarea>
+    <button>Update</button>
+    <a href="/notes">Cancel</a>
+  </form>
+</body>
+</html>
